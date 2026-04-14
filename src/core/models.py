@@ -115,6 +115,7 @@ class DerivedTransferRecord(BaseModel):
 class ManualValidationResult(BaseModel):
     seed: JobTransferRecord
     source_records: list[JobTransferRecord] = Field(default_factory=list)
+    findings: list[str] = Field(default_factory=list)
     derived_records: list[DerivedTransferRecord] = Field(default_factory=list)
 
 

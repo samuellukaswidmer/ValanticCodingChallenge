@@ -37,16 +37,16 @@ def build(
 
 
 def _pick_string(field: str, seed_value: str, source_records: list[JobTransferRecord], derived_records: list[DerivedTransferRecord], notes: list[str]) -> str:
-    values = [seed_value] if seed_value else []
+    values = [seed_value] if _is_meaningful_string(field, seed_value) else []
     values.extend(
         getattr(record, field)
         for record in source_records
-        if getattr(record, field)
+        if _is_meaningful_string(field, getattr(record, field))
     )
     values.extend(
         getattr(derived.dto, field)
         for derived in derived_records
-        if getattr(derived.dto, field)
+        if _is_meaningful_string(field, getattr(derived.dto, field))
     )
     if not values:
         return ""
@@ -79,3 +79,14 @@ def _pick_int(field: str, seed_value: int, source_records: list[JobTransferRecor
     picked = Counter(values).most_common(1)[0][0]
     notes.append(f"{field}: selected {picked} from {len(values)} non-zero candidates.")
     return int(picked)
+
+
+def _is_meaningful_string(field: str, value: str) -> bool:
+    if not value:
+        return False
+    normalized = value.strip().lower()
+    if not normalized:
+        return False
+    if field == "lieferant" and normalized in {"downloads", "binary"}:
+        return False
+    return True

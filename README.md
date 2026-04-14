@@ -16,6 +16,14 @@ Demo UI:
 streamlit run src/ui/streamlit_app.py
 ```
 
+OpenAI-Key lokal hinterlegen:
+
+```bash
+cp .env.example .env
+```
+
+Dann `OPENAI_API_KEY` in `.env` einfügen. Die Datei ist per `.gitignore` vom Repo ausgeschlossen.
+
 ## API
 
 `POST /extract`
@@ -82,6 +90,7 @@ Bereits implementiert:
 - Resolver mit `confirmed`, `probable`, `conflicting`, `missing`, `unverifiable`
 - In-Memory-Run-Repository
 - Streamlit-Demo
+- AI-basierte Warengruppen-Klassifikation via OpenAI auf feste ERP-Zielkategorien
 
 Noch scaffolded, aber noch nicht fachlich implementiert:
 
