@@ -1,0 +1,1 @@
+"""Valantic extraction MVP."""
